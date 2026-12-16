@@ -1,0 +1,18 @@
+name: upload-apk
+on:
+  push:
+    paths:
+      - .github/workflows/upload-apk.yml
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and attach APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -fL --retry 3 --max-time 180 -o /tmp/MarkLocation-release15.apk "https://tmpfiles.org/dl/1797422345.f3ca353d2de6d78a/wVAr2Sjk1xtc/marklocation-release15.apk"
+          gh release upload v1.5 /tmp/MarkLocation-release15.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
