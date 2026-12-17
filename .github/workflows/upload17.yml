@@ -12,7 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download release APK
-        run: curl -fL -o MarkLocation-release17.apk https://tmpfiles.org/dl/wNA6GLSAMGYf/marklocation-release17.apk
+        run: |
+          REL_URL=$(curl -sL https://tmpfiles.org/wNA6GLSAMGYf/marklocation-release17.apk | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1)
+          echo "URL: $REL_URL"
+          curl -fL -o MarkLocation-release17.apk "$REL_URL"
+          ls -l MarkLocation-release17.apk
+          sha256sum MarkLocation-release17.apk
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
