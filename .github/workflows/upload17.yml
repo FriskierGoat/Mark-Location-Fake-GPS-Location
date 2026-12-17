@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download release APK
-        run: curl -L -o MarkLocation-release16.apk https://tmpfiles.org/dl/1797483219.7badf60c0212ce23/wHAXGDfLghyy/marklocation-release16.apk
+        run: curl -L -o MarkLocation-release16.apk https://tmpfiles.org/dl/1797483851.85d2694cda7a430e/wpAFGDfRvIuC/marklocation-release16.apk
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
