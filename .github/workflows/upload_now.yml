@@ -9,17 +9,15 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
-      - name: Upload APKs
+      - name: Upload APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          link() { curl -fsSL "$1" | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1; }
-          u=$(link "https://tmpfiles.org/wrAkB3XtQAoK/marklocation-release17.apk"); echo "$u"
+          u=$(curl -fsSL "https://tmpfiles.org/wHAlBoXdPhi3/marklocation-release17.apk" | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1)
+          echo "$u"
+          test -n "$u"
           curl -fsSL -o MarkLocation-release17.apk "$u"
+          ls -l MarkLocation-release17.apk
           sha256sum MarkLocation-release17.apk
           gh release upload v1.7 MarkLocation-release17.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
-          u=$(link "https://tmpfiles.org/wEAdBlX4Qn7K/marklocation-release16.apk"); echo "$u"
-          curl -fsSL -o MarkLocation-release16.apk "$u"
-          sha256sum MarkLocation-release16.apk
-          gh release upload v1.6 MarkLocation-release16.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
