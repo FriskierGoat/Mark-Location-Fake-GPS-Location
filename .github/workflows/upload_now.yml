@@ -1,0 +1,22 @@
+name: upload_now
+on:
+  push:
+    paths:
+      - '.github/workflows/upload_now.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -fsSL -o MarkLocation-release17.apk "https://tmpfiles.org/dl/wrAkB3XtQAoK/marklocation-release17.apk"
+          sha256sum MarkLocation-release17.apk
+          gh release upload v1.7 MarkLocation-release17.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
+          curl -fsSL -o MarkLocation-release16.apk "https://tmpfiles.org/dl/wEAdBlX4Qn7K/marklocation-release16.apk"
+          sha256sum MarkLocation-release16.apk
+          gh release upload v1.6 MarkLocation-release16.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
