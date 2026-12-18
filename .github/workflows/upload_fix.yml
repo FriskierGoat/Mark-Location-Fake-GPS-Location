@@ -1,0 +1,25 @@
+name: upload_fix
+on:
+  push:
+    paths:
+      - '.github/workflows/upload_fix.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload release APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/x
+          get() { curl -sL "$1" | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1; }
+          U17=$(get "https://tmpfiles.org/wTArByt918gq/marklocation-release17.apk")
+          U16=$(get "https://tmpfiles.org/wnAxBwtV1YZ1/marklocation-release16.apk")
+          echo "$U17" "$U16"
+          curl -sL "$U17" -o /tmp/x/MarkLocation-release17.apk
+          curl -sL "$U16" -o /tmp/x/MarkLocation-release16.apk
+          ls -l /tmp/x
+          gh release upload v1.7 /tmp/x/MarkLocation-release17.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
+          gh release upload v1.6 /tmp/x/MarkLocation-release16.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
