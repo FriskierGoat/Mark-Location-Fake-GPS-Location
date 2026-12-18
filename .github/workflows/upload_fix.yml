@@ -1,0 +1,42 @@
+name: upload-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/upload_fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p d17 d16 r16 r17
+          get() {
+            page="$1"
+            out="$2"
+            link=$(curl -sL "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1)
+            test -n "$link"
+            curl -sL -o "$out" "$link"
+            test -s "$out"
+          }
+          get "https://tmpfiles.org/wBAnBAZNEnHj/marklocation-dev.apk" d17/MarkLocation-dev.apk
+          get "https://tmpfiles.org/wdARBdZ7E3Jp/marklocation-dev-1.6-test.apk" d16/MarkLocation-dev.apk
+          get "https://tmpfiles.org/w4A1BEZaEeyb/marklocation-release16.apk" r16/MarkLocation-release16.apk
+          get "https://tmpfiles.org/wmACBLZuE1vF/marklocation-release17.apk" r17/MarkLocation-release17.apk
+          cat > /tmp/sums.txt <<'SUMS'
+          be7cd62e1451c715150511dbdf31e521a84b1500e896fb753cac52b81d379155  d17/MarkLocation-dev.apk
+          3a3c0cec40b85aa8f6b89e6a9b8b863669db8524edffac26762b56bb53c4ee4e  d16/MarkLocation-dev.apk
+          439c1ffd1b975d08881e0a78caa40fe3e74fd5eb11e742b424cac0172a6c93f6  r16/MarkLocation-release16.apk
+          5a7b6cdc62df5b2d243b1463a6895c6706aa864eb1167706982dcaf975a062c5  r17/MarkLocation-release17.apk
+          SUMS
+          sed -i 's/^          //' /tmp/sums.txt
+          sha256sum -c /tmp/sums.txt
+          gh release upload v1.7 r17/MarkLocation-release17.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
+          gh release upload v1.6 r16/MarkLocation-release16.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
+          gh release upload v1.7-dev d17/MarkLocation-dev.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
+          gh release upload v1.6-dev d16/MarkLocation-dev.apk --clobber --repo FriskierGoat/Mark-Location-Fake-GPS-Location
