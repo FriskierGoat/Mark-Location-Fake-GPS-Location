@@ -1,8 +1,10 @@
 # Mark Location – Fake GPS Location
 
-Mark Location is a simple Android app that lets you set a fake GPS location on your phone.
+Mark Location is a simple Android app that lets you set a fake GPS location on your phone to trick your friends.
 
 Pick a spot on the map, start the mock location, and move or walk at your chosen speed.
+
+DOES NOT WORK ON: Bump
 
 ## Download
 
