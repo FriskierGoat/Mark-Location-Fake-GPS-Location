@@ -1,9 +1,9 @@
 {
-  "version": "1.8",
-  "revision": 8,
+  "version": "1.8.1",
+  "revision": 9,
   "downloadUrl": "https://github.com/FriskierGoat/Mark-Location-Fake-GPS-Location/releases/latest",
-  "devVersion": "1.8",
-  "devRevision": 8,
+  "devVersion": "1.8.1",
+  "devRevision": 9,
   "devDownloadUrl": "https://github.com/FriskierGoat/Files/releases/tag/v1.8-dev",
   "retiredDev": []
 }
