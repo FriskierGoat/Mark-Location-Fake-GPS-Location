@@ -19,7 +19,7 @@ jobs:
             page="$1"
             tag="$2"
             asset="$3"
-            url=$(curl -sL "$page" | grep -oE 'https://tmpfiles.org/dl/[^\"]+\\.apk' | head -1)
+            url=$(curl -sL "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
             echo "URL: $url"
             curl -sL -o "dl/$asset" "$url"
             ls -l "dl/$asset"
