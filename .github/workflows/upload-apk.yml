@@ -12,4 +12,4 @@ jobs:
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload v1.8 MarkLocation-1.8.1.apk --clobber
+        run: gh release upload v1.8 MarkLocation-1.8.1.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
