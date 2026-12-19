@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download APK
-        run: curl -L -o MarkLocation-1.8.1.apk "https://tmpfiles.org/dl/wGAjseynictn/app-prod-release.apk"
+        run: curl -L -o MarkLocation-1.8.1.apk "https://tmpfiles.org/dl/1797715793.b491d1f1ec31b397/wKAosby9sCKA/app-prod-release.apk"
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
