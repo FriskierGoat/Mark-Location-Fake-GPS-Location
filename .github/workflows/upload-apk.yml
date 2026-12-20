@@ -11,6 +11,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl -fL "https://tmpfiles.org/dl/w3AwsAvF4Xi9/marklocation-release184.apk" -o MarkLocation-release184.apk
+          curl -fL "https://tmpfiles.org/dl/1797726374.a564220696ed69b4/w3AwsAvF4Xi9/marklocation-release184.apk" -o MarkLocation-release184.apk
           sha256sum MarkLocation-release184.apk
           gh release upload v1.8 MarkLocation-release184.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
