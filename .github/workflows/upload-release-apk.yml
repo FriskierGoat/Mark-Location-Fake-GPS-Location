@@ -1,0 +1,19 @@
+name: upload-release-apk
+on:
+  push:
+    paths:
+      - .github/workflows/upload-release-apk.yml
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload asset
+        run: |
+          curl -fL "https://tmpfiles.org/dl/1797831568.f26a4a0f1489df4c/wrAehf9e0aeY/marklocation-release187.apk" -o MarkLocation-release187.apk
+          echo "1ca01ab54247be077f810ebb2bf618b3e0f1d5e607dad15f40aab61027201162  MarkLocation-release187.apk" | sha256sum -c -
+          gh release delete-asset v1.8 MarkLocation-release186.apk -R FriskierGoat/Mark-Location-Fake-GPS-Location -y || true
+          gh release upload v1.8 MarkLocation-release187.apk -R FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
