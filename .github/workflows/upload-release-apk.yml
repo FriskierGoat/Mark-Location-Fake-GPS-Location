@@ -14,8 +14,13 @@ jobs:
     steps:
       - name: Download APK and verify hash
         run: |
-          curl -fL "https://tmpfiles.org/dl/1797867715.7e04fcc811558606/wXAThf86xM2I/marklocation-release1811.apk" -o MarkLocation-release1811.apk
-          echo "0695a95b70fcd64fe8cd2a10679f101a4307f158ce189f56b69b3d30947e7e  MarkLocation-release1811.apk" | sha256sum -c -
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -fL --retry 3 --retry-all-errors --retry-delay 3 --max-time 120 "https://tmpfiles.org/dl/1797867954.7f5ad3745b47e1a4/wxAdhwEmgvV4/marklocation-release1811.apk" -o MarkLocation-release1811.apk; then ok=1; break; fi
+            sleep 5
+          done
+          test "$ok" = 1
+          echo "0695a95b70fcd64fe8cd2a10679f101a4307f158ce189fdc56b69b3d30947e7e  MarkLocation-release1811.apk" | sha256sum -c -
       - name: Upload to release v1.8
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
