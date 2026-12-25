@@ -8,10 +8,6 @@ Pick a spot on the map, start the mock location, and move or walk at your chosen
 
 Download the latest APK from the [Releases](https://github.com/FriskierGoat/Mark-Location-Fake-GPS-Location/releases/latest) page.
 
-## Found a bug or want something new
-
-.
-
 ## Notes
 
 - Android 8.0 or newer is required.
