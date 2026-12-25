@@ -1,0 +1,5 @@
+Copyright (c) 2026 FriskierGoat. All rights reserved.
+
+Cove Launcher and the APK files distributed in this repository are proprietary software. You may download and install an unmodified copy of a released APK for personal use. No permission is granted to copy, modify, redistribute, sublicense, or create derivative works, except where permitted by applicable law.
+
+This repository does not contain the source code.
