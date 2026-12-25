@@ -1,9 +1,5 @@
 {
   "version": "1.9.2",
   "revision": 38,
-  "downloadUrl": "https://github.com/FriskierGoat/Mark-Location-Fake-GPS-Location/releases/download/v1.9/MarkLocation-release192.apk",
-  "devVersion": "1.9.2",
-  "devRevision": 38,
-  "devDownloadUrl": "https://github.com/FriskierGoat/Files/releases/tag/v1.8-dev",
-  "retiredDev": []
+  "downloadUrl": "https://github.com/FriskierGoat/Mark-Location-Fake-GPS-Location/releases/download/v1.9/MarkLocation-release192.apk"
 }
