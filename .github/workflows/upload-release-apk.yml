@@ -1,0 +1,27 @@
+name: Upload release APK
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-release-apk.yml'
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download prod APK
+        run: curl -fL -o MarkLocation-release196.apk "https://tmpfiles.org/dl/1798655666.1db436fbf28a4032/wEe0wuQir6es/marklocation-release196.apk"
+      - name: Check prod hash
+        run: echo "5c11d5a788744e669309f44e126d8617bd1c275c9c0ecee8e1a84cc13b310269  MarkLocation-release196.apk" | sha256sum -c -
+      - name: Upload prod asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v1.9 MarkLocation-release196.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
+      - name: Download dev APK
+        run: curl -fL -o MarkLocation-dev.apk "https://tmpfiles.org/dl/1798655669.a0819955bbc77802/wnecw3QkrOH4/marklocation-dev-update196.apk"
+      - name: Check dev hash
+        run: echo "d7908e3d7ec4672aae9aa3d7cee8885694f49d364ad7f7106b656140972965d7  MarkLocation-dev.apk" | sha256sum -c -
+      - name: Upload dev asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v1.9 MarkLocation-dev.apk --repo FriskierGoat/Mark-Location-Fake-GPS-Location --clobber
